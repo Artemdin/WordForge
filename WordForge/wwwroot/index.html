@@ -1,0 +1,98 @@
+﻿<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WordForge</title>
+    <link rel="stylesheet" href="/css/app.css" />
+</head>
+<body>
+    <div class="container">
+        <header class="topbar">
+            <div>
+                <div class="brand">WordForge</div>
+                <div class="muted" id="apiStatus">API: перевірка...</div>
+            </div>
+            <div class="row hidden" id="userBar">
+                <span class="muted" id="userLabel"></span>
+                <button class="ghost" id="logoutBtn" type="button">Вийти</button>
+            </div>
+        </header>
+
+        <section class="card auth-card" id="authSection">
+            <div class="row auth-modes">
+                <button class="primary" id="modeLoginBtn" type="button">Вхід</button>
+                <button class="ghost" id="modeRegisterBtn" type="button">Реєстрація</button>
+            </div>
+            <form id="authForm">
+                <div class="field">
+                    <label class="muted">Email або логін</label>
+                    <input id="authEmail" type="text" required placeholder="student@wordforge.local" />
+                </div>
+                <div class="field field-lg">
+                    <label class="muted">Пароль</label>
+                    <input id="authPassword" type="password" required placeholder="••••••••" />
+                </div>
+                <div class="row">
+                    <button class="primary flex-1" id="authSubmitBtn" type="submit">Увійти</button>
+                    <button class="ghost" id="demoLoginBtn" type="button">Демо-вхід</button>
+                </div>
+            </form>
+            <p class="muted auth-hint">
+                Очікує <code>POST /api/auth/login</code> та <code>POST /api/auth/register</code>.
+            </p>
+        </section>
+
+        <main id="appSection" class="hidden">
+            <nav class="tabs">
+                <button class="active" data-tab="decks" type="button">Колоди</button>
+                <button data-tab="cards" type="button">Слова й картки</button>
+                <button data-tab="practice" type="button">Тренування</button>
+            </nav>
+
+            <section class="card" id="tab-decks">
+                <h3>Мої колоди</h3>
+                <form class="row form-gap" id="createDeckForm">
+                    <input id="deckTitle" type="text" required placeholder="Назва колоди (наприклад, English B1)" class="deck-title-input" />
+                    <input id="deckLang" type="text" placeholder="Мова (EN → UK)" class="deck-lang-input" />
+                    <button class="primary" type="submit">+ Створити</button>
+                </form>
+                <div id="decksList">Завантаження...</div>
+            </section>
+
+            <section class="card hidden" id="tab-cards">
+                <div class="row space-between form-gap">
+                    <h3 class="no-margin">Слова в колоді</h3>
+                    <select id="cardDeckSelect" class="deck-select"></select>
+                </div>
+                <form class="grid-2 form-gap" id="createCardForm">
+                    <input id="cardFront" type="text" required placeholder="Слово / фраза (Front)" />
+                    <input id="cardBack" type="text" required placeholder="Переклад / пояснення (Back)" />
+                    <button class="primary span-all" type="submit">+ Додати слово</button>
+                </form>
+                <div id="cardsList">Оберіть колоду.</div>
+            </section>
+
+            <section class="card hidden" id="tab-practice">
+                <div class="row space-between">
+                    <h3 class="no-margin">Тренування</h3>
+                    <select id="practiceDeckSelect" class="deck-select"></select>
+                </div>
+                <div class="flashcard">
+                    <div class="muted" id="practiceCounter">Картка 0 / 0</div>
+                    <div class="word" id="practiceFront">Оберіть колоду</div>
+                    <div class="muted hidden practice-back" id="practiceBack"></div>
+                </div>
+                <div class="row center">
+                    <button id="revealBtn" type="button">Показати відповідь</button>
+                    <button class="primary" id="goodBtn" type="button">Знаю</button>
+                    <button id="againBtn" type="button">Ще раз</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="toast hidden" id="toast"></div>
+    <script src="/js/app.js" defer></script>
+</body>
+</html>
